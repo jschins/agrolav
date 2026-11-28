@@ -999,9 +999,10 @@ th {
   white-space: nowrap;
 }
 
-.totals-table .num.visibility-open {
+/* Underlined means the cell opens statements. Every other total is grey
+   through .empty-cell. No colour here: the selected row keeps its white. */
+.totals-table td.num.clickable {
   text-decoration: underline;
-  color: #1a1a1a;
 }
 
 .totals-table.country-opaque td.num {
@@ -1009,17 +1010,6 @@ th {
   text-decoration: none !important;
   cursor: default;
   pointer-events: none;
-}
-
-.totals-table.country-visible td.num.visibility-open {
-  color: #1a1a1a;
-  text-decoration: underline;
-}
-
-.totals-table.country-visible td.num.country-person-opaque {
-  color: #9ca3af;
-  text-decoration: none;
-  cursor: default;
 }
 
 .totals-table th.person-column-head {

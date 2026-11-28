@@ -1,13 +1,13 @@
 export interface PersonInfo {
   person_name: string;
-  /** When true, center/country may open banking statements; amounts are underlined. */
+  /** When true, center/country may open this person's banking statements. */
   visibility?: boolean;
 }
 
 export interface CenterVisibilityMeta {
   /** dbo.center.visibility: true / false / null. */
   visibility?: boolean | null;
-  /** Country may underline amounts and drill down when true. */
+  /** Country sees the category totals and may drill down when true. */
   visible?: boolean;
 }
 

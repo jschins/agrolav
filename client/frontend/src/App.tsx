@@ -888,20 +888,33 @@ function centerVisibilityOn(matrix: MatrixResponse): boolean {
   return Boolean(matrix.center_visibility?.visible);
 }
 
-/** Person/unit: any live cell. Center/country: person.visibility.
- * Country also needs center.visibility. */
+/** Visibility rule: may this login open that person's statements at all?
+ * Person/unit: always. Center: person.visibility. Country: center.visibility
+ * and person.visibility. The client BFF enforces the same rule
+ * (require_statement_details), so this is display, not the control. */
+function visibilityAllowsDrillThrough(
+  matrix: MatrixResponse,
+  person: string,
+  access: string
+): boolean {
+  const mode = (access || "").trim().toLowerCase();
+  if (mode === "personal" || mode === "unit") return true;
+  if (mode === "country" && !centerVisibilityOn(matrix)) return false;
+  return personVisibilityOpen(matrix, person);
+}
+
+/** Clickability rule, subject to the visibility rule. A cell opens statements
+ * when the visibility rule allows it and that person has statements on the
+ * category. Every other total is grey and not underlined (index.css). */
 function cellOpensStatements(
   matrix: MatrixResponse,
   category: string,
   person: string,
   access: string
 ): boolean {
+  if (!visibilityAllowsDrillThrough(matrix, person, access)) return false;
   if (isMatrixFooter(matrix, category)) return false;
-  if (!personHasTransactions(matrix, category, person)) return false;
-  const mode = (access || "").trim().toLowerCase();
-  if (mode === "personal" || mode === "unit") return true;
-  if (mode === "country" && !centerVisibilityOn(matrix)) return false;
-  return personVisibilityOpen(matrix, person);
+  return personHasTransactions(matrix, category, person);
 }
 
 function categoryHasTransactions(
@@ -5388,12 +5401,9 @@ function MatrixTable({
   );
   const terms = matrix.table_header_terms;
   const mode = (access || "").trim().toLowerCase();
-  const countryVisible = mode === "country" && centerVisibilityOn(matrix);
   const countryOpaque = mode === "country" && !centerVisibilityOn(matrix);
   return (
-    <table
-      className={`totals-table matrix-table${countryOpaque ? " country-opaque" : ""}${countryVisible ? " country-visible" : ""}`}
-    >
+    <table className={`totals-table matrix-table${countryOpaque ? " country-opaque" : ""}`}>
       <thead>
         <tr>
           <th className="cat">{tableHeaderTerm(terms, "Category")}</th>
@@ -5415,21 +5425,12 @@ function MatrixTable({
               const amount = cells[cat]?.[p.person_name] ?? "";
               const isActive =
                 selection?.person_name === p.person_name && selection?.category === cat;
+              // Underline and grey follow this one test (index.css).
               const clickable = cellOpensStatements(matrix, cat, p.person_name, access);
-              const personOpen = personVisibilityOpen(matrix, p.person_name);
-              const visibilityOpen =
-                mode === "country"
-                  ? countryVisible && personOpen && !isMatrixFooter(matrix, cat)
-                  : personOpen;
-              const countryPersonOpaque =
-                countryVisible &&
-                !personOpen &&
-                !isMatrixFooter(matrix, cat) &&
-                amountHasValue(amount);
               return (
                 <td
                   key={p.person_name}
-                  className={`num${clickable ? " clickable" : " empty-cell"}${visibilityOpen ? " visibility-open" : ""}${countryPersonOpaque ? " country-person-opaque" : ""}${isActive ? " active-cell" : ""}`}
+                  className={`num${clickable ? " clickable" : " empty-cell"}${isActive ? " active-cell" : ""}`}
                   onClick={clickable ? () => onPick(p.person_name, cat) : undefined}
                 >
                   {displayMatrixCell(matrix, cat, amount)}
@@ -5470,12 +5471,9 @@ function PersonColumnTable({
     : [{ person_name }, ...people];
   const showPersonMenu = scopedPeople.length > 1 && Boolean(onPersonChange);
   const mode = (access || "").trim().toLowerCase();
-  const countryVisible = mode === "country" && centerVisibilityOn(matrix);
   const countryOpaque = mode === "country" && !centerVisibilityOn(matrix);
   return (
-    <table
-      className={`totals-table${countryOpaque ? " country-opaque" : ""}${countryVisible ? " country-visible" : ""}`}
-    >
+    <table className={`totals-table${countryOpaque ? " country-opaque" : ""}`}>
       <thead>
         <tr>
           <th className="cat">{tableHeaderTerm(terms, "Category")}</th>
@@ -5512,19 +5510,9 @@ function PersonColumnTable({
             {(() => {
               const amount = cells[cat]?.[person_name] ?? "";
               const clickable = cellOpensStatements(matrix, cat, person_name, access);
-              const personOpen = personVisibilityOpen(matrix, person_name);
-              const visibilityOpen =
-                mode === "country"
-                  ? countryVisible && personOpen && !isMatrixFooter(matrix, cat)
-                  : personOpen;
-              const countryPersonOpaque =
-                countryVisible &&
-                !personOpen &&
-                !isMatrixFooter(matrix, cat) &&
-                amountHasValue(amount);
               return (
                 <td
-                  className={`num${clickable ? " clickable" : " empty-cell"}${visibilityOpen ? " visibility-open" : ""}${countryPersonOpaque ? " country-person-opaque" : ""}`}
+                  className={`num${clickable ? " clickable" : " empty-cell"}`}
                   onClick={clickable ? () => onPick(cat) : undefined}
                 >
                   {displayMatrixCell(matrix, cat, amount)}

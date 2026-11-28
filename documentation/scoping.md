@@ -128,10 +128,15 @@ active center. They do not change person, unit, or center logins.
 
 The country login sees every category total for people in that center.
 
-- **`dbo.person.visibility = True`:** those amounts are black and underlined,
-  and a click opens the banking statements (drill-through).
+- **`dbo.person.visibility = True`:** an amount with statements behind it is
+  black and underlined, and a click opens the banking statements
+  (drill-through). An amount with no statements for that person is grey,
+  not underlined, and not clickable.
 - **`dbo.person.visibility` is False or NULL:** those amounts stay visible but
   grey, not underlined, and not clickable.
+
+Underlined always means clickable, for every login. See
+`documentation/clickable_tech.md`.
 
 ### `dbo.center.visibility` is False or NULL
 
