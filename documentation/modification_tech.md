@@ -24,6 +24,8 @@ Neither of the four menu items affects the hand-set rows, which are 2, 3, and 4.
 
 The Geldautomaat cash write also stores 1. It runs first inside Bereken kruisposten, both from the menu and after a fresh download, and it runs first again at Recalculate and at a term save. It rewrites a Geldautomaat row that is at -1, 0, or 1. A row at 2, 3, or 4 keeps its category.
 
+The SDOG bank group (country 4) follows the same pattern. A menu run of Bereken kruisposten rewrites a booking between two group banks that is at -1, 0, or 1, and stores 1. The run after a download writes only the ones still at -1. See `documentation/cross-postings.md`.
+
 With the new rules
 
 - the order of running terms and cross postings after a category wipe is immaterial

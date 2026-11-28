@@ -17,6 +17,9 @@ country with ``has_balance`` adds another 10000, so country 5 is
 ``local_code + 20000``. A ``dim_category`` row for the local code supplies
 the id when one exists. Every other pair is left uncategorized, and a
 previous cross-posting category on such a row is released.
+
+Country 4 (SDOG) has one exception that is not in ``dbo.cp_rules``. See
+``GROUP_LOCAL`` and ``NEVER_LOCALS``.
 """
 from __future__ import annotations
 
@@ -37,6 +40,20 @@ _ANCHOR_CATEGORY_IDS = frozenset({11010, 11019, 11020, 11021})
 _USER_ROLE = re.compile(r"^(?:user|unit)(\d{4})$")
 _COUNTRY_BANK_PREFIXES = ("unit", "source", "funds")
 _MONEY = Decimal("0.01")
+
+# Exception to dbo.cp_rules, per country_id.
+#
+# GROUP_LOCAL: the banks whose dbo.dim_category.assoc_cat_id names this local
+# code form one group. Every booking on one of them that names the IBAN of
+# another is written to this code. There is no pairing: no opposite amount,
+# no date window, no counterpart booking. SDOG: 1051, 1053, 1054, 1055 and
+# 1056 all point at 1110 Kruisposten.
+#
+# NEVER_LOCALS: local codes this routine does not write in that country. A
+# pair a dbo.cp_rules row would write there stays uncategorized, and a
+# booking already on such a code is not released.
+GROUP_LOCAL: dict[int, int] = {4: 1110}
+NEVER_LOCALS: dict[int, frozenset[int]] = {4: frozenset({1101, 1111})}
 
 
 @dataclass(frozen=True)
@@ -702,6 +719,49 @@ def assoc_register_locals(
     return codes
 
 
+def group_accounts(
+    links: Sequence[CategoryLink] | None, group_category_id: int | None
+) -> set[int]:
+    """Accounts of the ``dim_category`` rows whose ``assoc_cat_id`` is the group category.
+
+    The group is read from the data, not listed here. A row without an
+    ``account_id`` names no bank and is left out.
+    """
+    if not links or group_category_id is None:
+        return set()
+    wanted = int(group_category_id)
+    return {
+        int(link.account_id)
+        for link in links
+        if link.account_id is not None and link.assoc_cat_id == wanted
+    }
+
+
+def group_booking_ids(
+    rows: Sequence[tuple[int, int | None, Any]],
+    group: set[int],
+    iban_of: dict[int, str],
+) -> set[int]:
+    """Bookings on a group bank whose counterparty IBAN is another group bank.
+
+    ``rows`` are ``(transaction_id, account_id, counterparty_iban)``.
+    ``iban_of`` is account_id → IBAN. Nothing else is checked.
+    """
+    group_ibans = {
+        key for account_id in group if (key := _iban_key(iban_of.get(account_id)))
+    }
+    if len(group_ibans) < 2:
+        return set()
+    found: set[int] = set()
+    for transaction_id, account_id, counterparty_iban in rows:
+        if account_id is None or int(account_id) not in group:
+            continue
+        other = _iban_key(counterparty_iban)
+        if other in group_ibans and other != _iban_key(iban_of.get(int(account_id))):
+            found.add(int(transaction_id))
+    return found
+
+
 def _activa_sheet_amount(local_code: int, amount: Decimal) -> Decimal | None:
     """Activa sign for a cross-posting leg.
 
@@ -835,6 +895,11 @@ def apply_cross_postings(
     stored statements are considered. The other leg is written only when its
     own ``modification`` is open for this run. Statements outside those pairs
     are left as they are.
+
+    A group booking (``GROUP_LOCAL``) is written without a pair. A menu run
+    also rewrites a group booking at 1, the way the Geldautomaat cash write
+    does, so a booking an earlier run put elsewhere moves to the group
+    category. A download run writes the group bookings just stored, at -1.
     """
     from app import user_store
     from app.sql_catalog import coerce_center, country_for_center
@@ -922,6 +987,11 @@ def apply_cross_postings(
         for role in role_of.values()
         if (digits := unit_xx0x_digits(role)) is not None
     )
+    never = NEVER_LOCALS.get(country_id, frozenset())
+    digit_codes -= never
+    group_local = GROUP_LOCAL.get(country_id)
+    group_category = None if group_local is None else by_local.get(group_local)
+    group = group_accounts(links, group_category)
     managed = managed_category_ids(
         by_local,
         digit_codes,
@@ -931,6 +1001,10 @@ def apply_cross_postings(
         legs.codes(),
     )
     fetched = _load_candidates(cursor, table, bank_ids, managed)
+    group_ids = group_booking_ids(
+        [(int(row[0]), row[3], row[6]) for row in fetched], group, iban_of
+    )
+    # A group booking is written as it stands. It does not look for a pair.
     pair_rows = [
         (
             int(transaction_id),
@@ -940,7 +1014,9 @@ def apply_cross_postings(
             _counterparty_account(int(account_id), counterparty_iban, iban_to_accounts),
         )
         for transaction_id, _person_id, _year, account_id, booked_on, amount, counterparty_iban, _category_id, _modification in fetched
-        if account_id is not None and int(account_id) in bank_ids
+        if account_id is not None
+        and int(account_id) in bank_ids
+        and int(transaction_id) not in group_ids
     ]
     amount_of = {transaction_id: _money(amount) for transaction_id, _account, _day, amount, _other in pair_rows}
     pairs = matching_pairs(pair_rows)
@@ -969,6 +1045,8 @@ def apply_cross_postings(
         )
         if from_local is None or to_local is None:
             continue
+        if from_local in never or to_local in never:
+            continue
         if amount_of[from_id] + amount_of[to_id] != 0:
             continue
         if not _sheet_pair_opposed(
@@ -982,6 +1060,9 @@ def apply_cross_postings(
             to_local, by_local, country_id, balance_ids
         )
         pair_ids.append(frozenset((from_id, to_id)))
+    if group_category is not None:
+        for transaction_id in group_ids:
+            category_of[transaction_id] = int(group_category)
     scoped = source_ids is not None
     if scoped:
         only_ids = _transaction_ids_for_sources(cursor, table, source_ids or set())
@@ -989,6 +1070,7 @@ def apply_cross_postings(
         for members in pair_ids:
             if members & only_ids:
                 keep |= set(members)
+        keep |= group_ids & only_ids
         category_of = {tid: cat for tid, cat in category_of.items() if tid in keep}
     remainder_id, _remainder_code = require_remainder_row(country_id, cursor)
     by_category: dict[int, list[int]] = {}
@@ -1003,10 +1085,15 @@ def apply_cross_postings(
         except (TypeError, ValueError):
             flag = -1
         open_flags = (-1,) if only_uncalculated else (-1, 0)
+        if tid in group_ids and not only_uncalculated:
+            # Menu run: a group booking an earlier run wrote is written again.
+            open_flags = (-1, 0, 1)
         if flag not in open_flags:
             continue
         if tid in category_of:
             target = category_of[tid]
+            if flag == 1 and current == target:
+                continue
             by_category.setdefault(target, []).append(tid)
             if current != target or flag != 1:
                 changed_persons.add(person_year)

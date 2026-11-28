@@ -285,3 +285,30 @@ SIa against SIb: the `siasib` row’s account is written to that category. The o
 
 Geldautomaat uses the other category on the HD account whose role is `cash` or empty. 11134 shares account 48 with 11029. 1057 shares account 44 with 1053. The cash write stores `modification` 1, and the pair pass leaves that booking alone.
 
+# SDOG exception (country 4)
+
+Country 4 has one exception that is not a row in `dbo.cp_rules`. It is two constants at the top of `hub/app/cross_postings.py`: `GROUP_LOCAL = {4: 1110}` and `NEVER_LOCALS = {4: {1101, 1111}}`. No other country is affected.
+
+## The bank group
+
+The group is read from `dbo.dim_category` on every run. It is not a list in the code. A bank belongs to the group when its `dim_category` row has `assoc_cat_id` equal to the `category_id` of local 1110 Kruisposten, and that row has an `account_id`. Today those are 1051, 1053, 1054, 1055 and 1056. Changing `assoc_cat_id` on a bank row adds that bank to the group or takes it out. The group needs at least two banks with an IBAN in `dbo.account`.
+
+## What is written to 1110
+
+A booking is a group booking when it sits on a group bank and its counterparty IBAN is the IBAN of another group bank. Every group booking is written to 1110 with `modification = 1`.
+
+Nothing else is checked. The other bank's booking does not have to exist, the amounts do not have to be opposite, and the dates are not compared. A group booking takes no part in the pairing above, so no `dbo.cp_rules` row is applied to it.
+
+| Run | Group bookings written |
+| --- | --- |
+| Bereken kruisposten from the menu | Those at `modification` -1, 0 or 1 |
+| After a download | Those just stored and still at -1 |
+
+The menu run includes 1 so that a group booking an earlier run wrote to 1101 or 1111 moves to 1110. A row at 2, 3 or 4 keeps its category.
+
+## 1101 and 1111 are never written
+
+In country 4 the routine does not write local 1101 or 1111. When a `dbo.cp_rules` row would put either booking of a pair on one of those codes, both bookings of that pair are left as they are. That keeps the rule that amounts are written in opposite pairs.
+
+The two codes are also left out of the release in "Pairs that match no cross-posting rule". A booking that a term put on 1101 or 1111 is not moved to the remainder. A booking an earlier run wrote there with `modification` 1 also stays, unless it is a group booking.
+
