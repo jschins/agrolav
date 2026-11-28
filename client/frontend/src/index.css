@@ -220,6 +220,26 @@ html.refresh-busy body::before {
   min-width: 11rem;
 }
 
+/* Login name and login level: two plain boxes left of the logged-in counter.
+   White, not the dropdown blue: they do nothing on a click. */
+.login-identity {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+}
+
+.login-identity-box {
+  padding: 0.2rem 0.45rem;
+  border: 1px solid #c5c5c8;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a1a1a;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .logged-in-users {
   flex: 0 0 auto;
   margin-left: 0.35rem;

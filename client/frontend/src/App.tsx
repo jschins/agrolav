@@ -1526,6 +1526,37 @@ function LoggedInUsers({ names }: { names: string[] }) {
   );
 }
 
+/** Screen word for a login level. `local` is a center login, `personal` a person login. */
+function loginLevelLabel(access: string): string {
+  const mode = (access || "").trim().toLowerCase();
+  if (mode === "country") return "country";
+  if (mode === "local") return "center";
+  if (mode === "personal") return "person";
+  if (mode === "unit") return "unit";
+  return "";
+}
+
+/** Two boxes in the top bar: who is logged in, and at which level. */
+function LoginIdentity({ username, access }: { username: string; access: string }) {
+  const name = username.trim();
+  const level = loginLevelLabel(access);
+  if (!name && !level) return null;
+  return (
+    <div className="login-identity">
+      {name ? (
+        <span className="login-identity-box" title="Login name">
+          {name}
+        </span>
+      ) : null}
+      {level ? (
+        <span className="login-identity-box" title="Login level">
+          {level}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 function isLogoutItem(item: HeaderAction): boolean {
   if (item.id === "logout") return true;
   const label = item.label.trim().toLowerCase();
@@ -2513,6 +2544,7 @@ function SyncNotifyShell({
               </button>
             ))}
           </div>
+          <LoginIdentity username={status?.username ?? ""} access={status?.access ?? ""} />
           <LoggedInUsers names={status?.logged_in_usernames ?? []} />
         </div>
       )}
