@@ -196,7 +196,7 @@ sudo chown agrolav:agrolav /opt/sql_backups/agrolav20260909_1039.bak
 Pull a copy to Windows for good measure:
 
 ```powershell
-scp -P 4523 agrolav@209.38.39.105:/opt/sql_backups/agrolav.bak C:/SQLBackups/remote_backups/agrolav.bak
+scp -P 4523 agrolav@188.166.115.242:/opt/sql_backups/agrolav.bak C:/SQLBackups/remote_backups/agrolav.bak
 ```
 
 **Keep this `.bak` until Phase 4 is verified.** It is the rollback path.

@@ -12,7 +12,7 @@ PS C:\Coding\agrolav\shop> Set-ExecutionPolicy -Scope Process -ExecutionPolicy R
 (deboog-shop) PS C:\Coding\agrolav\shop> admin                [runs on 127.0.0.1:9100]
 
 + op de droplet:
-PS C:\Coding\agrolav> ssh agrolav@209.38.39.105 -p 4523
+PS C:\Coding\agrolav> ssh agrolav@188.166.115.242 -p 4523
 cd /opt/agrolav/shop
 uv sync   (or use the existing .venv)
 export SHOP_HOST=0.0.0.0
@@ -25,7 +25,7 @@ uv run shop
 
 
 
-ssh -p 4523 -L 19100:127.0.0.1:9100 agrolav@209.38.39.105
+ssh -p 4523 -L 19100:127.0.0.1:9100 agrolav@188.166.115.242
 export ADMIN_HOST=0.0.0.0
 export ADMIN_PORT=9100
 uv run admin
@@ -37,7 +37,7 @@ admin is bound to 127.0.0.1:9100, so it only accepts connections on the droplet 
 Preferred (keep admin private): SSH tunnel from your machine:
 
 
-ssh -p 4523 -L 9100:127.0.0.1:9100 agrolav@209.38.39.105
+ssh -p 4523 -L 9100:127.0.0.1:9100 agrolav@188.166.115.242
 Then open http://127.0.0.1:9100 locally.
 
 Or bind on all interfaces (publicly reachable if the firewall allows 9100):

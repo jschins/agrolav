@@ -137,8 +137,8 @@ The host paths are `/opt/sql_backups/remote_backups/agrolav.bak` and `/opt/sql_b
 **4. From Windows, copy both into the dated archive.** Each stamp is its file time, with no seconds.
 
 ```powershell
-scp -P 4523 agrolav@209.38.39.105:/opt/sql_backups/remote_backups/agrolav.bak C:/SQLBackups/remote_backups/agrolavYYYYMMDD_HHMM.bak
-scp -P 4523 agrolav@209.38.39.105:/opt/sql_backups/remote_backups/webshop.bak C:/SQLBackups/remote_backups/webshopYYYYMMDD_HHMM.bak
+scp -P 4523 agrolav@188.166.115.242:/opt/sql_backups/remote_backups/agrolav.bak C:/SQLBackups/remote_backups/agrolavYYYYMMDD_HHMM.bak
+scp -P 4523 agrolav@188.166.115.242:/opt/sql_backups/remote_backups/webshop.bak C:/SQLBackups/remote_backups/webshopYYYYMMDD_HHMM.bak
 ```
 
 **5. On the droplet, delete every `.bak`.** The copy on the PC stays. The droplet must not keep the file: a backup holds the Enable Banking keys.
@@ -175,7 +175,7 @@ Use one filename in every command below. `agrolav.bak` is that name on the dropl
 
 From Windows 
 ```powershell
-PS C:\Coding\agrolav\shop> scp -P 4523 C:/SQLBackups/local_backups/webshop.bak agrolav@209.38.39.105:~/webshop.bak                              
+PS C:\Coding\agrolav\shop> scp -P 4523 C:/SQLBackups/local_backups/webshop.bak agrolav@188.166.115.242:~/webshop.bak                              
 ```
 
 On the droplet
@@ -193,13 +193,13 @@ sudo chown agrolav:agrolav /opt/sql_backups/local_backups
 **2. From Windows, copy the file.**
 
 ```powershell
-scp -P 4523 C:/SQLBackups/remote_backups/agrolavYYYYMMDD_HHMM.bak agrolav@209.38.39.105:/opt/sql_backups/local_backups/agrolav.bak
+scp -P 4523 C:/SQLBackups/remote_backups/agrolavYYYYMMDD_HHMM.bak agrolav@188.166.115.242:/opt/sql_backups/local_backups/agrolav.bak
 ```
 
 A backup written on this PC uses the other folder as the source:
 
 ```powershell
-scp -P 4523 C:/SQLBackups/local_backups/agrolav.bak agrolav@209.38.39.105:/opt/sql_backups/local_backups/agrolav.bak
+scp -P 4523 C:/SQLBackups/local_backups/agrolav.bak agrolav@188.166.115.242:/opt/sql_backups/local_backups/agrolav.bak
 ```
 
 **3. On the droplet, give the file and the folder back to SQL.**

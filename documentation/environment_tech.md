@@ -126,7 +126,7 @@ placeholder `header_up Authorization "Bearer {$CENTRALE_API_KEY}"` on
 
 
 
-### 3.2 Server `agrolav@209.38.39.105` (ssh port 4523)
+### 3.2 Server `agrolav@188.166.115.242` (ssh port 4523)
 
 Everything under `/etc/agrolav` and `/opt/agrolav/.env` is root-only and
 **outside git**. Backup manually.

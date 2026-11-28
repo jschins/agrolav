@@ -2,7 +2,12 @@ cd C:\Coding\agrolav\hub
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 & .venv\Scripts\Activate.ps1
 
-PS C:\Coding\agrolav> ssh agrolav@209.38.39.105 -p 4523
+OUD ADRES DROPLET
+ssh agrolav@209.38.39.105 -p 4523
+
+NIEUW ADRES Droplet
+ssh agrolav@188.166.115.242 -p 4523
+
 agrolav@agrolav:/opt/agrolav$ git fetch origin
 agrolav@agrolav:/opt/agrolav$ git reset --hard origin/sqlserver
 agrolav@agrolav:/opt/agrolav/client/frontend$ sudo systemctl restart agrolav-hub agrolav-client agrolav-balance
@@ -145,7 +150,7 @@ country
 77.161.0.70	Jan Stoops
 center
 217.63.252.84	Den Eker
-
+77.63.121.223 oud adres mamma????
 
 agrolav@agrolav:/opt/agrolav$ 
 sudo journalctl -u agrolav-hub --since "today" | grep "login refused"

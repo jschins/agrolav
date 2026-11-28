@@ -1,7 +1,7 @@
 ==========================access to droplet
 
 
-PS C:\Coding\agrolav> ssh agrolav@209.38.39.105 -p 4523
+PS C:\Coding\agrolav> ssh agrolav@188.166.115.242 -p 4523
 
 agrolav@agrolav:/opt/agrolav$ git fetch origin
 agrolav@agrolav:/opt/agrolav$ git reset --hard origin/sqlserver
@@ -93,7 +93,7 @@ WITH INIT, COMPRESSION;
 ```
 
 then copy the file to local disk (from terminal): 
-PS C:\Coding\agrolav> scp -P 4523 agrolav@209.38.39.105:/opt/sql_backups/*.bak "C:\SQLBackups\remote_backups\"
+PS C:\Coding\agrolav> scp -P 4523 agrolav@188.166.115.242:/opt/sql_backups/*.bak "C:\SQLBackups\remote_backups\"
 
 
 
@@ -107,8 +107,8 @@ sudo -S docker exec -u 0 MSSQL2022 ls -ld /var/opt/mssql/backup
 
 1. in SSMS, right-click agrolav, click "tasks > backup" and save to disk via docker-mapping
 2. see ## SQL #6-8 above:
-3. powershell: scp -P 4523 C:/SQLBackups/agrolav20.bak agrolav@209.38.39.105:/tmp/
-4. check on server (ssh agrolav@209.38.39.105 -p 4523): ls -lh /tmp/agrolav19.bak (NB server may lags 2 hours in summer, 1 in winter)
+3. powershell: scp -P 4523 C:/SQLBackups/agrolav20.bak agrolav@188.166.115.242:/tmp/
+4. check on server (ssh agrolav@188.166.115.242 -p 4523): ls -lh /tmp/agrolav19.bak (NB server may lags 2 hours in summer, 1 in winter)
 5. make folder [sudo docker exec MSSQL2022 mkdir -p /var/opt/mssql/backup] only if there is no folder
 6. copy from server to docker
    sudo docker cp \
@@ -117,7 +117,7 @@ sudo -S docker exec -u 0 MSSQL2022 ls -ld /var/opt/mssql/backup
 7. Verify:
 sudo docker exec MSSQL2022 \
   ls -lh /var/opt/mssql/backup/agrolav19.bak
-8. Use SSMS connected to `209.38.39.105,1433` (`sa` login). First determine the logical file names:
+8. Use SSMS connected to `188.166.115.242,1433` (`sa` login). First determine the logical file names:
 ```sql
 USE MASTER
 RESTORE FILELISTONLY
@@ -161,7 +161,7 @@ PY
 $b = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($tool))
 $env:SSH_ASKPASS = "C:\Users\PCUSER~1\AppData\Local\Temp\opencode\askpass.cmd"
 $env:SSH_ASKPASS_REQUIRE = "force"
-ssh -p 4523 -o ConnectTimeout=15 agrolav@209.38.39.105 "printf '%s' '$b' | base64 -d > /tmp/agro_fix.sh; bash /tmp/agro_fix.sh"
+ssh -p 4523 -o ConnectTimeout=15 agrolav@188.166.115.242 "printf '%s' '$b' | base64 -d > /tmp/agro_fix.sh; bash /tmp/agro_fix.sh"
 new CHECK: ([category_id]>=(10000) AND [category_id]<(20000))
 
 

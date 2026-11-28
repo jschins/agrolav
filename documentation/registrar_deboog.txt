@@ -1,0 +1,531 @@
+PS C:\Coding\agrolav> $data = Invoke-RestMethod -Uri 'https://rdap.sidn.nl/domain/deboog-uitgeverij.nl'
+>> 
+>> $data | Get-Member -MemberType NoteProperty
+>> $data | ConvertTo-Json -Depth 10
+
+
+   TypeName: System.Management.Automation.PSCustomObject
+
+Name            MemberType   Definition                                                                     
+----            ----------   ----------                                                                     
+entities        NoteProperty Object[] entities=System.Object[]                                              
+events          NoteProperty Object[] events=System.Object[]                                                
+handle          NoteProperty string handle=REDACTED-BY-SIDN                                                 
+lang            NoteProperty string lang=nl-NL                                                              
+ldhName         NoteProperty string ldhName=deboog-uitgeverij.nl                                            
+links           NoteProperty Object[] links=System.Object[]                                                 
+nameservers     NoteProperty Object[] nameservers=System.Object[]                                           
+notices         NoteProperty Object[] notices=System.Object[]                                               
+objectClassName NoteProperty string objectClassName=domain                                                  
+rdapConformance NoteProperty Object[] rdapConformance=System.Object[]                                       
+redacted        NoteProperty Object[] redacted=System.Object[]                                              
+secureDNS       NoteProperty System.Management.Automation.PSCustomObject secureDNS=@{delegationSigned=False}
+status          NoteProperty Object[] status=System.Object[]                                                
+{
+    "rdapConformance":  [
+                            "rdap_level_0",
+                            "icann_rdap_response_profile_1",
+                            "icann_rdap_technical_implementation_guide_1",
+                            "redacted"
+                        ],
+    "objectClassName":  "domain",
+    "notices":  [
+                    {
+                        "title":  "Status Codes",
+                        "description":  [
+                                            "Meer informatie over domeinstatuscodes vind je op https://icann.org/epp",
+                                            "For more information on domain status codes, please visit https://icann.org/epp"
+                                        ],
+                        "links":  [
+                                      {
+                                          "value":  "https://rdap.sidn.nl/domain/deboog-uitgeverij.nl",
+                                          "rel":  "glossary",
+                                          "href":  "https://icann.org/epp",
+                                          "type":  "text/html"
+                                      }
+                                  ]
+                    },
+                    {
+                        "title":  "Privacy notice",
+                        "description":  [
+                                            "De houdergegevens kunnen afgeschermd zijn. Meer informatie hierover vind je op: https://www.sidn.nl/nl-domeinnaam/sidn-en-privacy",
+                                            "The registrant\u0027s details can be withheld from public view. For more information, see https://www.sidn.nl/en/nl-domain-name/sidn-and-privacy"
+                                        ]
+                    },
+                    {
+                        "title":  "Maintainer",
+                        "description":  [
+                                            "Administratie door: SIDN BV",
+                                            "Record maintained by: SIDN BV"
+                                        ]
+                    },
+                    {
+                        "title":  "RDDS Inaccuracy Complaint Form",
+                        "description":  [
+                                            "URL of the ICANN RDDS Inaccuracy Complaint Form: https://www.icann.org/wicf"
+                                        ],
+                        "links":  [
+                                      {
+                                          "value":  "https://rdap.sidn.nl/domain/deboog-uitgeverij.nl",
+                                          "rel":  "help",
+                                          "href":  "https://icann.org/wicf",
+                                          "type":  "text/html"
+                                      }
+                                  ]
+                    }
+                ],
+    "lang":  "nl-NL",
+    "events":  [
+                   {
+                       "eventAction":  "registration",
+                       "eventDate":  "2019-03-06T15:26:40Z"
+                   },
+                   {
+                       "eventAction":  "last changed",
+                       "eventDate":  "2025-07-11T05:36:27Z"
+                   },
+                   {
+                       "eventAction":  "last update of RDAP database",
+                       "eventDate":  "2026-11-18T10:18:22Z"
+                   }
+               ],
+    "status":  [
+                   "active"
+               ],
+    "handle":  "REDACTED-BY-SIDN",
+    "ldhName":  "deboog-uitgeverij.nl",
+    "secureDNS":  {
+                      "delegationSigned":  false
+                  },
+    "entities":  [
+                     {
+                         "objectClassName":  "entity",
+                         "handle":  "WEB145069-OPENP",
+                         "vcardArray":  [
+                                            "vcard",
+                                            [
+                                                [
+                                                    "version",
+                                                    {
+
+                                                    },
+                                                    "text",
+                                                    "4.0"
+                                                ],
+                                                [
+                                                    "fn",
+                                                    {
+
+                                                    },
+                                                    "text",
+                                                    "REDACTED FOR PRIVACY"
+                                                ]
+                                            ]
+                                        ],
+                         "links":  [
+                                       {
+                                           "value":  "https://rdap.sidn.nl/entity/WEB145069-OPENP",
+                                           "rel":  "about",
+                                           "href":  "https://rdap.sidn.nl/entity/WEB145069-OPENP",
+                                           "type":  "application/rdap+json"
+                                       }
+                                   ],
+                         "roles":  [
+                                       "technical"
+                                   ]
+                     },
+                     {
+                         "objectClassName":  "entity",
+                         "handle":  "WEB145069-OPENP",
+                         "vcardArray":  [
+                                            "vcard",
+                                            [
+                                                [
+                                                    "version",
+                                                    {
+
+                                                    },
+                                                    "text",
+                                                    "4.0"
+                                                ],
+                                                [
+                                                    "fn",
+                                                    {
+
+                                                    },
+                                                    "text",
+                                                    "REDACTED FOR PRIVACY"
+                                                ]
+                                            ]
+                                        ],
+                         "links":  [
+                                       {
+                                           "value":  "https://rdap.sidn.nl/entity/WEB145069-OPENP",
+                                           "rel":  "about",
+                                           "href":  "https://rdap.sidn.nl/entity/WEB145069-OPENP",
+                                           "type":  "application/rdap+json"
+                                       }
+                                   ],
+                         "roles":  [
+                                       "registrant"
+                                   ]
+                     },
+                     {
+                         "objectClassName":  "entity",
+                         "handle":  "WEB145069-OPENP",
+                         "vcardArray":  [
+                                            "vcard",
+                                            [
+                                                [
+                                                    "version",
+                                                    {
+
+                                                    },
+                                                    "text",
+                                                    "4.0"
+                                                ],
+                                                [
+                                                    "fn",
+                                                    {
+
+                                                    },
+                                                    "text",
+                                                    "REDACTED FOR PRIVACY"
+                                                ]
+                                            ]
+                                        ],
+                         "links":  [
+                                       {
+                                           "value":  "https://rdap.sidn.nl/entity/WEB145069-OPENP",
+                                           "rel":  "about",
+                                           "href":  "https://rdap.sidn.nl/entity/WEB145069-OPENP",
+                                           "type":  "application/rdap+json"
+                                       }
+                                   ],
+                         "roles":  [
+                                       "administrative"
+                                   ]
+                     },
+                     {
+                         "objectClassName":  "entity",
+                         "handle":  "0000",
+                         "vcardArray":  [
+                                            "vcard",
+                                            [
+                                                [
+                                                    "version",
+                                                    {
+
+                                                    },
+                                                    "text",
+                                                    "4.0"
+                                                ],
+                                                [
+                                                    "fn",
+                                                    {
+
+                                                    },
+                                                    "text",
+                                                    "Registrar.eu"
+                                                ],
+                                                [
+                                                    "adr",
+                                                    {
+                                                        "cc":  "NL"
+                                                    },
+                                                    "text",
+                                                    [
+                                                        "",
+                                                        "",
+                                                        "Hofplein 20",
+                                                        "Rotterdam",
+                                                        "",
+                                                        "3032AC",
+                                                        ""
+                                                    ]
+                                                ]
+                                            ]
+                                        ],
+                         "entities":  [
+                                          {
+                                              "objectClassName":  "entity",
+                                              "handle":  "ABUSE-SIDN",
+                                              "vcardArray":  [
+                                                                 "vcard",
+                                                                 [
+                                                                     [
+                                                                         "version",
+                                                                         {
+
+                                                                         },
+                                                                         "text",
+                                                                         "4.0"
+                                                                     ],
+                                                                     [
+                                                                         "fn",
+                                                                         {
+
+                                                                         },
+                                                                         "text",
+                                                                         "abuse@registrar.eu"
+                                                                     ],
+                                                                     [
+                                                                         "tel",
+                                                                         {
+                                                                             "type":  "voice"
+                                                                         },
+                                                                         "text",
+                                                                         "+31.104482297"
+                                                                     ],
+                                                                     [
+                                                                         "email",
+                                                                         {
+
+                                                                         },
+                                                                         "text",
+                                                                         "abuse@registrar.eu"
+                                                                     ]
+                                                                 ]
+                                                             ],
+                                              "roles":  [
+                                                            "abuse"
+                                                        ]
+                                          }
+                                      ],
+                         "publicIds":  [
+                                           {
+                                               "identifier":  "0000",
+                                               "type":  "IANA Registrar ID"
+                                           }
+                                       ],
+                         "roles":  [
+                                       "registrar"
+                                   ]
+                     }
+                 ],
+    "nameservers":  [
+                        {
+                            "ldhName":  "ns1.wpprovider.nl",
+                            "unicodeName":  "ns1.wpprovider.nl",
+                            "objectClassName":  "nameserver",
+                            "links":  [
+                                          {
+                                              "value":  "https://rdap.sidn.nl/nameserver/ns1.wpprovider.nl",
+                                              "rel":  "about",
+                                              "href":  "https://rdap.sidn.nl/nameserver/ns1.wpprovider.nl",
+                                              "type":  "application/rdap+json"
+                                          }
+                                      ]
+                        },
+                        {
+                            "ldhName":  "ns2.wpprovider.nl",
+                            "unicodeName":  "ns2.wpprovider.nl",
+                            "objectClassName":  "nameserver",
+                            "links":  [
+                                          {
+                                              "value":  "https://rdap.sidn.nl/nameserver/ns2.wpprovider.nl",
+                                              "rel":  "about",
+                                              "href":  "https://rdap.sidn.nl/nameserver/ns2.wpprovider.nl",
+                                              "type":  "application/rdap+json"
+                                          }
+                                      ]
+                        }
+                    ],
+    "links":  [
+                  {
+                      "value":  "https://rdap.sidn.nl/domain/deboog-uitgeverij.nl",
+                      "rel":  "self",
+                      "href":  "https://rdap.sidn.nl/domain/deboog-uitgeverij.nl",
+                      "type":  "application/rdap+json"
+                  }
+              ],
+    "redacted":  [
+                     {
+                         "name":  {
+                                      "description":  "Domain handle"
+                                  },
+                         "postPath":  "$.handle",
+                         "pathLang":  "jsonpath",
+                         "method":  "replacementValue",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Registrant phone number"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027registrant\u0027)].vcardArray[1][?(@[0]==\u0027tel\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Registrant email"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027registrant\u0027)].vcardArray[1][?(@[0]==\u0027email\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Registrant name"
+                                  },
+                         "postPath":  "$.entities[?(@.roles[0]==\u0027registrant\u0027)].vcardArray[1][?(@[0]==\u0027fn\u0027)][3]",
+                         "pathLang":  "jsonpath",
+                         "method":  "replacementValue",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Registrant address"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027registrant\u0027)].vcardArray[1][?(@[0]==\u0027adr\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Administrative name"
+                                  },
+                         "postPath":  "$.entities[?(@.roles[0]==\u0027administrative\u0027)].vcardArray[1][?(@[0]==\u0027fn\u0027)][3]",
+                         "pathLang":  "jsonpath",
+                         "method":  "replacementValue",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Administrative address"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027administrative\u0027)].vcardArray[1][?(@[0]==\u0027adr\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Administrative email"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027administrative\u0027)].vcardArray[1][?(@[0]==\u0027email\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Administrative phone number"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027administrative\u0027)].vcardArray[1][?(@[0]==\u0027tel\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Registrar handle"
+                                  },
+                         "postPath":  "$.entities[?(@.roles[0]==\u0027registrar\u0027)].handle",
+                         "pathLang":  "jsonpath",
+                         "method":  "replacementValue",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Public id"
+                                  },
+                         "postPath":  "$.entities[?(@.roles[0]==\u0027registrar\u0027)].publicIds[@LAST].identifier",
+                         "pathLang":  "jsonpath",
+                         "method":  "replacementValue",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Registrar email"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027registrar\u0027)].vcardArray[1][?(@[0]==\u0027email\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Registrar phone number"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027registrar\u0027)].vcardArray[1][?(@[0]==\u0027tel\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Technical name"
+                                  },
+                         "postPath":  "$.entities[?(@.roles[0]==\u0027technical\u0027)].vcardArray[1][?(@[0]==\u0027fn\u0027)][3]",
+                         "pathLang":  "jsonpath",
+                         "method":  "replacementValue",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Technical address"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027technical\u0027)].vcardArray[1][?(@[0]==\u0027adr\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Technical email"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027technical\u0027)].vcardArray[1][?(@[0]==\u0027email\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     },
+                     {
+                         "name":  {
+                                      "description":  "Technical phone number"
+                                  },
+                         "prePath":  "$.entities[?(@.roles[0]==\u0027technical\u0027)].vcardArray[1][?(@[0]==\u0027tel\u0027)]",
+                         "pathLang":  "jsonpath",
+                         "method":  "removal",
+                         "reason":  {
+                                        "description":  "Server policy"
+                                    }
+                     }
+                 ]
+}

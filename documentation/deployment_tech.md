@@ -105,7 +105,7 @@ address, not `127.0.0.1` from the proxy hop.
 ## 1. Log in to the production server
 
 ```bash
-ssh agrolav@209.38.39.105 -p 4523
+ssh agrolav@188.166.115.242 -p 4523
 cd /opt/agrolav
 ```
 
@@ -354,7 +354,7 @@ alternative that needs extra DNS + certificate.
 
 ## 13. Option A — own public host for the hub (nginx; not deployed)
 
-DNS: `hub.expenses.apsurt.nl` → `209.38.39.105`.
+DNS: `hub.expenses.apsurt.nl` → `188.166.115.242`.
 
 ```nginx
 server {

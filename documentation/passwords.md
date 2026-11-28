@@ -145,7 +145,7 @@ only in the account system on the server (and in your own password manager).
 Change it:
 
 ```bash
-ssh -p 4523 agrolav@209.38.39.105
+ssh -p 4523 agrolav@188.166.115.242
 sudo passwd agrolav
 ```
 
@@ -333,7 +333,7 @@ or session transcripts.
 
 # Root password of the server
 ```
-ssh -p 4523 root@209.38.39.105
+ssh -p 4523 root@188.166.115.242
 ```
 or 
 ```

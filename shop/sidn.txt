@@ -1,0 +1,91 @@
+sidn.nl
+
+
+
+
+Domeinnaam Domeinnaam	uitgeverij-deboog.nl
+Status Status	actief
+Houder Houder	websiteinc
+Administratief contactpersoon Administratief contactpersoon	info@nlhosting.nl
+Registrar Registrar	NL Hosting Internet B.V.
+De Deimten 11
+9747AV Groningen
+Technisch contactpersoon Technisch contactpersoon	
+info@nlhosting.nl
+DNSSEC DNSSEC	nee
+Domeinnaamservers Domeinnaamservers	
+ns1.nlhosting.nl
+ns2.nlhosting.nl
+Registratiedatum Registratiedatum	2026-11-18
+Administratie door Administratie door	SIDN BV
+
+
+
+Domeinnaam Domeinnaam	apsurt.nl
+Status Status	actief
+Houder Houder	Integrate Innovations
+Administratief contactpersoon Administratief contactpersoon	domaincontact@reg.xlink.net
+Registrar Registrar	Domain Robot
+Johanna-Dachs-Str. 55
+93055 REGENSBURG
+Misbruik contact Misbruik contact	domain-abuse@internetx.com
+Technisch contactpersoon Technisch contactpersoon	
+domaincontact@reg.xlink.net
+DNSSEC DNSSEC	nee
+Domeinnaamservers Domeinnaamservers	
+ns3.digitalocean.com
+ns2.digitalocean.com
+ns1.digitalocean.com
+Registratiedatum Registratiedatum	2021-07-07
+Datum laatste wijziging Datum laatste wijziging	2026-02-24
+Administratie door Administratie door	SIDN BV
+
+
+
+Domeinnaam Domeinnaam	deboog-uitgeverij.nl
+Status Status	actief
+Houder Houder	webheld.nl
+Administratief contactpersoon Administratief contactpersoon	david@webheld.nl
+Registrar Registrar	Registrar.eu
+Hofplein 20
+3032AC Rotterdam
+Misbruik contact Misbruik contact	+31.104482297
+abuse@registrar.eu
+Technisch contactpersoon Technisch contactpersoon	
+david@webheld.nl
+DNSSEC DNSSEC	nee
+Domeinnaamservers Domeinnaamservers	
+ns1.wpprovider.nl
+ns2.wpprovider.nl
+Registratiedatum Registratiedatum	2019-03-06
+Datum laatste wijziging Datum laatste wijziging	2025-07-11
+Administratie door Administratie door	SIDN BV
+
+
+
+
+
+Domeinnaam Domeinnaam	agrolav.nl
+Status Status	actief
+Administratief contactpersoon Administratief contactpersoon	36cc22a505aeb644f6d27c06eab8bba3-60932603@contact.gandi.net
+Registrar Registrar	Gandi
+boulevard Massena 63-65
+75013 Paris
+Technisch contactpersoon Technisch contactpersoon	
+36cc22a505aeb644f6d27c06eab8bba3-60932603@contact.gandi.net
+DNSSEC DNSSEC	nee
+Domeinnaamservers Domeinnaamservers	
+ns-1034.awsdns-01.org
+ns-37.awsdns-04.com
+ns-598.awsdns-10.net
+ns-1622.awsdns-10.co.uk
+Registratiedatum Registratiedatum	2026-08-08
+Datum laatste wijziging Datum laatste wijziging	2026-08-19
+Administratie door Administratie door	SIDN BV
+
+
+
+
+
+
+

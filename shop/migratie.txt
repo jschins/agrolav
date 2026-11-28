@@ -1,0 +1,53 @@
+migratie
+
+boek klikken pagina: 
+bovenin  TERUG knop
+halverwege KOPEN knop gaat niet naar kooppagina maar naar winkelpagina
+
+winkelpagina: +aantal exemplaren invullen  weghalen = 0
+
+
+zoekbalk op homepagina ook met titel/auteur/ISBN
+
+
+veiligheid: webwinkel apart
+
+1e computer: goedkeuren gebruikers voor 2e computer & webshop & agrolav
+2e computer: gevoelige gegevens
+
+
+
+formulieren beveiligen
+1. DNS omzetten naar email google (microsoft exchange mailserver IMAP popbox) oude mail in pst exporteren
+2. checken dat bestelprocedure klopt
+3. 
+
+Website plan vóór livegang:
+1. Testen mollie/betalingen
+2. Formulieren goed beveiligen (CSRF, XSS, en meer, lijst volgt nog)
+3. Webshop-database omzetten naar nieuwe droplet (docker)
+
+
+
+Plan email migratie:
+1. Oude mail openen zoals het nu is
+2. Controleer oude emails, submappen op datum-tijd eerste mails
+3. Exporteer alles naar PST (een soort emailarchief)
+4. Open je de PST in een andere outlook
+5. Controleer of de oude datums overeenkomen met de huidige
+6. PAS ALS ALLES KLOPT, kan de DNS met zekerheid worden overgezet
+
+OUDE SITUATIE VOORBEELD
+MX deboog-uitgeverij.nl -> 123.456.123.123
+
+NIEUWE SITUATIE
+MX deboog-uitgeverij.nl -> 222.456.222.111
+
+MX -> Verteld waar mail staat
+SPF (TXT) -> Autoriseert deboog-uitgeverij.nl om namens deboog-uitgeverij mail te versturen
+DKIM (TXT / CNAME) -> Ondertekend de mail (soort SSL maar dan voor mail)
+DMARC (TXT) -> Extra bescherming tegen spoofing en verantwoordelijk voor levering emails
+
+
+
+

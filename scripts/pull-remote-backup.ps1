@@ -20,7 +20,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$RemoteHost = "209.38.39.105"
+$RemoteHost = "188.166.115.242"
 $SshPort = 4523
 $RemoteUser = "agrolav"
 $RemoteDir = "/opt/sql_backups/remote_backups"
