@@ -21,6 +21,30 @@ Administratie door Administratie door	SIDN BV
 
 
 
+
+Domeinnaam Domeinnaam	instudo.nl
+Status Status	actief
+Administratief contactpersoon Administratief contactpersoon	gegevens.onbekend@sidn.nl
+Registrar Registrar	team.blue nl B.V.
+Vondellaan 47
+2332AA Leiden
+Misbruik contact Misbruik contact	abuse@nl.team.blue
+Reseller Reseller	TransIP
+Vondellaan 47
+2332AA Leiden
+Technisch contactpersoon Technisch contactpersoon	
+gegevens.onbekend@sidn.nl
+DNSSEC DNSSEC	nee
+Domeinnaamservers Domeinnaamservers	
+ns1-wild.vivawebhost.com
+ns2-wild.vivawebhost.com
+Registratiedatum Registratiedatum	1999-05-10
+Datum laatste wijziging Datum laatste wijziging	2026-05-17
+Administratie door Administratie door	SIDN BV
+
+
+
+
 Domeinnaam Domeinnaam	apsurt.nl
 Status Status	actief
 Houder Houder	Integrate Innovations
